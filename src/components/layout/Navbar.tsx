@@ -18,7 +18,7 @@ export function Navbar({ ownerName }: { ownerName: string }) {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/[0.06] bg-[#F8F7F4]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-black/[0.06] bg-[#F5F5F7]/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <Link
           href="/"
