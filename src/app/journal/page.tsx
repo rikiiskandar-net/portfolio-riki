@@ -5,28 +5,28 @@ export default async function JournalPage() {
   const entries = await getPublishedJournal();
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-20">
+    <div className="mx-auto max-w-5xl px-6 py-20">
       <FadeIn>
-        <div className="space-y-3 border-b border-white/10 pb-8">
-          <h1 className="text-3xl font-medium tracking-tight text-white">
+        <div className="space-y-3 border-b border-black/[0.08] pb-8">
+          <h1 className="text-3xl font-medium tracking-tight text-[#111111]">
             Journal
           </h1>
-          <p className="text-sm text-neutral-400">
-            Notes on software architecture, design engineering, and systems.
+          <p className="text-sm text-[#555555]">
+            Notes on software architecture, design engineering, and personal reflections.
           </p>
         </div>
       </FadeIn>
 
-      <div className="mt-12 divide-y divide-white/10">
+      <div className="mt-12 divide-y divide-black/[0.08]">
         {entries.length === 0 ? (
-          <p className="py-8 text-sm text-neutral-500">
+          <p className="py-8 text-sm text-[#666666]">
             No published journal entries yet.
           </p>
         ) : (
           entries.map((entry, index) => (
             <FadeIn key={entry.id} delay={index * 0.05}>
               <article id={entry.slug} className="py-8">
-                <div className="flex items-center gap-3 text-xs font-mono text-neutral-500">
+                <div className="flex items-center gap-3 text-xs font-mono text-[#888888]">
                   <span>{entry.reading_time_minutes} min read</span>
                   {entry.published_at && (
                     <>
@@ -42,10 +42,10 @@ export default async function JournalPage() {
                   )}
                 </div>
 
-                <h2 className="mt-2 text-xl font-medium text-white">
+                <h2 className="mt-2 text-xl font-medium text-[#111111]">
                   {entry.title}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-400">
+                <p className="mt-2 text-sm leading-relaxed text-[#555555]">
                   {entry.excerpt}
                 </p>
 
@@ -54,7 +54,7 @@ export default async function JournalPage() {
                     {entry.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md bg-white/[0.05] px-2 py-0.5 text-[11px] font-mono text-neutral-400"
+                        className="rounded-md bg-neutral-100 px-2 py-0.5 text-[11px] font-mono text-[#555555]"
                       >
                         #{tag}
                       </span>
