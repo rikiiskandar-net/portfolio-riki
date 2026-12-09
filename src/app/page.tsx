@@ -4,9 +4,8 @@ import {
   Camera,
   Code2,
   Compass,
-  Github,
+  ExternalLink,
   Globe,
-  Linkedin,
   Mail,
   Terminal,
 } from 'lucide-react';
@@ -305,7 +304,7 @@ export default async function HomePage() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-xs text-[#111111] transition-colors hover:border-black/30"
               >
-                <Github className="h-3.5 w-3.5" /> GitHub
+                <ExternalLink className="h-3.5 w-3.5" /> GitHub
               </a>
             )}
             {settings.linkedin_url && (
@@ -315,7 +314,7 @@ export default async function HomePage() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-xs text-[#111111] transition-colors hover:border-black/30"
               >
-                <Linkedin className="h-3.5 w-3.5" /> LinkedIn
+                <ExternalLink className="h-3.5 w-3.5" /> LinkedIn
               </a>
             )}
             {settings.x_url && (
