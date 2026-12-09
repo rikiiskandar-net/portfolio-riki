@@ -2,12 +2,10 @@ import Link from 'next/link';
 import {
   ArrowUpRight,
   Camera,
-  Code2,
   Compass,
   ExternalLink,
-  Globe,
   Mail,
-  Terminal,
+  Sparkles,
 } from 'lucide-react';
 import {
   getPublishedJournal,
@@ -15,43 +13,6 @@ import {
   getSiteSettings,
 } from '@/lib/data/portfolio';
 import { FadeIn } from '@/components/motion/FadeIn';
-
-const SKILLS = [
-  {
-    group: 'Engineering',
-    items: ['TypeScript', 'Next.js', 'React', 'Node.js', 'PostgreSQL', 'Supabase'],
-  },
-  {
-    group: 'Design & UI',
-    items: ['Design Systems', 'Tailwind CSS', 'Motion', 'Editorial Layout', 'Prototyping'],
-  },
-  {
-    group: 'Architecture',
-    items: ['System Design', 'Row Level Security', 'REST & Edge APIs', 'CI/CD & Vercel'],
-  },
-];
-
-const EXPERIENCES = [
-  {
-    period: '2024 — Present',
-    role: 'Independent Design Engineer & Systems Architect',
-    place: 'Indonesia',
-    note: 'Designing and shipping minimalist digital products, full-stack web platforms, and experimental interfaces.',
-  },
-  {
-    period: '2022 — 2024',
-    role: 'Full-Stack Web Developer',
-    place: 'Remote',
-    note: 'Built scalable web applications with TypeScript, Next.js, and PostgreSQL.',
-  },
-];
-
-const HOBBIES = [
-  { icon: Camera, label: 'Street & Minimalist Photography' },
-  { icon: Compass, label: 'Visual Architecture & Typography' },
-  { icon: Terminal, label: 'Creative Coding & Micro-interactions' },
-  { icon: Code2, label: 'Open-Source Exploration' },
-];
 
 export default async function HomePage() {
   const [settings, projects, journal] = await Promise.all([
@@ -61,54 +22,66 @@ export default async function HomePage() {
   ]);
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
-      {/* 1. Hero / Personal Introduction */}
+    <div className="mx-auto max-w-6xl px-6 py-14 sm:py-24">
+      {/* 1. Asymmetric Editorial Hero */}
       <FadeIn>
-        <section className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-1 text-[11px] font-mono uppercase tracking-widest text-[#555555]">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              {settings.location ?? 'Indonesia'}
+        <section className="grid items-end gap-10 lg:grid-cols-12">
+          <div className="space-y-7 lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-[#111111] ring-1 ring-black/10">
+              <span className="h-2 w-2 rounded-full bg-[#2563EB]" />
+              <span>{settings.location ?? 'Indonesia'}</span>
             </div>
 
-            <h1 className="text-4xl font-medium tracking-[-0.03em] text-[#111111] sm:text-6xl">
-              {settings.headline}
+            <h1 className="text-5xl font-semibold tracking-[-0.035em] text-[#111111] sm:text-7xl">
+              {settings.owner_name}
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-[#555555] sm:text-lg">
-              {settings.bio}
+            <p className="max-w-xl text-lg leading-relaxed text-[#374151] sm:text-xl">
+              {settings.bio ||
+                'Personal digital space — editable introduction from your Admin Dashboard.'}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href="#about"
+                className="rounded-full bg-[#111111] px-6 py-3 text-xs font-medium text-white transition-colors hover:bg-[#2563EB]"
+              >
+                About Me
+              </a>
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-6 py-3 text-xs font-medium text-white transition-opacity hover:opacity-85"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-3 text-xs font-medium text-[#111111] ring-1 ring-black/15 transition-colors hover:ring-black/40"
               >
-                Explore Work
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                Projects <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
+              <a
+                href="#gallery"
+                className="rounded-full px-4 py-3 text-xs font-medium text-[#4B5563] transition-colors hover:text-[#111111]"
+              >
+                Gallery
+              </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white px-6 py-3 text-xs font-medium text-[#111111] transition-colors hover:border-black/30"
+                className="rounded-full px-4 py-3 text-xs font-medium text-[#4B5563] transition-colors hover:text-[#111111]"
               >
-                Get in Touch
+                Contact
               </Link>
             </div>
           </div>
 
-          {/* Editorial Portrait Frame */}
+          {/* Prominent Personal Photo Frame */}
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-black/[0.08] bg-gradient-to-br from-neutral-200 via-neutral-100 to-stone-200 p-6 flex flex-col justify-between">
-              <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-[#666666]">
-                <span>PORTRAIT</span>
-                <span>00 / INTRO</span>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-gradient-to-br from-[#EDEAE4] via-[#E5E1D8] to-[#D8D2C5] p-7 flex flex-col justify-between">
+              <div className="flex items-center justify-between text-xs font-mono uppercase tracking-widest text-[#4B5563]">
+                <span>PERSONAL PHOTO</span>
+                <span>01</span>
               </div>
-              <div className="space-y-1">
+              <div className="rounded-2xl bg-white/85 p-4 backdrop-blur-sm">
                 <p className="text-sm font-medium text-[#111111]">
                   {settings.owner_name}
                 </p>
-                <p className="text-xs text-[#666666]">
-                  Personal Digital Identity
+                <p className="text-xs text-[#4B5563]">
+                  Upload your portrait in Admin → Media
                 </p>
               </div>
             </div>
@@ -116,269 +89,254 @@ export default async function HomePage() {
         </section>
       </FadeIn>
 
-      {/* 2. About Me */}
+      {/* 2. About Me (Editorial Storytelling) */}
       <FadeIn delay={0.05}>
-        <section className="mt-28 grid gap-8 border-t border-black/[0.08] pt-12 lg:grid-cols-12">
+        <section
+          id="about"
+          className="mt-28 grid gap-8 border-t border-black/10 pt-14 lg:grid-cols-12"
+        >
           <div className="lg:col-span-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#888888]">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#2563EB]">
               01 / About Me
             </span>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#111111]">
+              Who I am
+            </h2>
           </div>
-          <div className="space-y-4 text-base leading-relaxed text-[#444444] lg:col-span-8">
+          <div className="space-y-4 text-base leading-relaxed text-[#374151] lg:col-span-8">
             <p>
-              I focus on the intersection of software architecture and editorial
-              design—crafting digital products that feel calm, intentional, and
-              enduring.
-            </p>
-            <p className="text-sm text-[#666666]">
-              Beyond engineering, this platform serves as a living archive for
-              my visual experiments, photography, and written reflections.
+              {settings.bio ||
+                'Add your personal story, background, and what drives you in Admin → Settings.'}
             </p>
           </div>
         </section>
       </FadeIn>
 
-      {/* 3. Skills & Technical Abilities */}
+      {/* 3. Selective Bento: Skills + Hobbies & Interests */}
       <FadeIn delay={0.1}>
-        <section className="mt-24 grid gap-8 border-t border-black/[0.08] pt-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#888888]">
-              02 / Skills
+        <section className="mt-24 grid gap-6 lg:grid-cols-12">
+          <div className="rounded-3xl bg-white p-8 ring-1 ring-black/[0.06] lg:col-span-7">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#2563EB]">
+              02 / Skills & Abilities
             </span>
+            <h3 className="mt-3 text-xl font-semibold text-[#111111]">
+              Core Capabilities
+            </h3>
+            <p className="mt-2 text-sm text-[#4B5563]">
+              Editable placeholder — list your real technical and creative skills here.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {['Skill Placeholder 01', 'Skill Placeholder 02', 'Skill Placeholder 03', 'Skill Placeholder 04'].map(
+                (skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full bg-[#F8F7F4] px-4 py-2 text-xs font-medium text-[#111111]"
+                  >
+                    {skill}
+                  </span>
+                )
+              )}
+            </div>
           </div>
-          <div className="grid gap-8 sm:grid-cols-3 lg:col-span-8">
-            {SKILLS.map((group) => (
-              <div key={group.group} className="space-y-3">
-                <h3 className="text-xs font-mono uppercase tracking-wider text-[#111111]">
-                  {group.group}
-                </h3>
-                <ul className="space-y-1.5 text-sm text-[#555555]">
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+
+          <div className="rounded-3xl bg-[#111111] p-8 text-white lg:col-span-5">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#EA580C]">
+              03 / Hobbies & Interests
+            </span>
+            <h3 className="mt-3 text-xl font-semibold">Beyond Work</h3>
+            <ul className="mt-6 space-y-3 text-sm text-neutral-300">
+              <li className="flex items-center gap-3">
+                <Camera className="h-4 w-4 text-[#EA580C]" />
+                <span>Photography (Editable)</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Compass className="h-4 w-4 text-[#EA580C]" />
+                <span>Exploration & Travel (Editable)</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Sparkles className="h-4 w-4 text-[#EA580C]" />
+                <span>Creative Interests (Editable)</span>
+              </li>
+            </ul>
           </div>
         </section>
       </FadeIn>
 
-      {/* 4. Selected Projects */}
+      {/* 4. Selected Projects (Editorial List) */}
       <FadeIn delay={0.15}>
-        <section className="mt-24 space-y-8 border-t border-black/[0.08] pt-12">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#888888]">
-              03 / Selected Projects
-            </span>
+        <section className="mt-28 space-y-8 border-t border-black/10 pt-14">
+          <div className="flex items-end justify-between">
+            <div>
+              <span className="text-xs font-mono uppercase tracking-widest text-[#2563EB]">
+                04 / Selected Projects
+              </span>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111]">
+                Works & Experiments
+              </h2>
+            </div>
             <Link
               href="/projects"
-              className="text-xs font-medium text-[#111111] transition-opacity hover:opacity-70"
+              className="text-xs font-medium text-[#111111] underline underline-offset-4 hover:text-[#2563EB]"
             >
-              View all →
+              View all projects →
             </Link>
           </div>
 
           {projects.length === 0 ? (
-            <p className="py-6 text-sm text-[#666666]">
-              No published projects yet. Add them from the Admin Dashboard.
+            <p className="text-sm text-[#4B5563]">
+              No published projects yet. Add your projects in Admin → Projects.
             </p>
           ) : (
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div className="divide-y divide-black/10">
               {projects.map((project) => (
                 <Link
                   key={project.id}
                   href={`/projects#${project.slug}`}
-                  className="group rounded-2xl border border-black/[0.08] bg-white p-6 transition-colors hover:border-black/25"
+                  className="group flex flex-col justify-between gap-4 py-6 transition-colors sm:flex-row sm:items-center"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#888888]">
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B7280]">
                       {project.category}
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#999999] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#111111]" />
-                  </div>
-                  <h3 className="mt-4 text-lg font-medium text-[#111111]">
-                    {project.title}
-                  </h3>
-                  <p className="mt-1.5 line-clamp-2 text-sm text-[#555555]">
-                    {project.summary}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          )}
-        </section>
-      </FadeIn>
-
-      {/* 5. Personal Gallery */}
-      <FadeIn delay={0.2}>
-        <section className="mt-24 space-y-8 border-t border-black/[0.08] pt-12">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#888888]">
-              04 / Personal Gallery
-            </span>
-            <span className="text-xs text-[#888888]">Visual Frames</span>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-3">
-            {[
-              { title: 'Light & Geometry', ratio: 'aspect-[4/5]' },
-              { title: 'Quiet Mornings', ratio: 'aspect-[4/5]' },
-              { title: 'Minimalist Spaces', ratio: 'aspect-[4/5]' },
-            ].map((frame) => (
-              <div
-                key={frame.title}
-                className={`${frame.ratio} flex flex-col justify-end rounded-2xl border border-black/[0.06] bg-gradient-to-b from-neutral-100 to-neutral-200/80 p-5`}
-              >
-                <p className="text-xs font-mono text-[#555555]">{frame.title}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-      </FadeIn>
-
-      {/* 6. Hobbies & Interests */}
-      <FadeIn delay={0.25}>
-        <section className="mt-24 grid gap-8 border-t border-black/[0.08] pt-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#888888]">
-              05 / Hobbies & Interests
-            </span>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
-            {HOBBIES.map((hobby) => {
-              const Icon = hobby.icon;
-              return (
-                <div
-                  key={hobby.label}
-                  className="flex items-center gap-3 rounded-xl border border-black/[0.06] bg-white px-4 py-3.5"
-                >
-                  <Icon className="h-4 w-4 text-[#555555]" />
-                  <span className="text-sm text-[#222222]">{hobby.label}</span>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      </FadeIn>
-
-      {/* 7. Experiences & Personal Journey */}
-      <FadeIn delay={0.3}>
-        <section className="mt-24 grid gap-8 border-t border-black/[0.08] pt-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#888888]">
-              06 / Experiences
-            </span>
-          </div>
-          <div className="divide-y divide-black/[0.08] lg:col-span-8">
-            {EXPERIENCES.map((exp) => (
-              <div key={exp.role} className="py-5 first:pt-0 last:pb-0">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm font-medium text-[#111111]">
-                    {exp.role}
-                  </h3>
-                  <span className="text-xs font-mono text-[#888888]">
-                    {exp.period}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs text-[#777777]">{exp.place}</p>
-                <p className="mt-2 text-sm text-[#555555]">{exp.note}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-      </FadeIn>
-
-      {/* 8. Social Media */}
-      <FadeIn delay={0.35}>
-        <section className="mt-24 grid gap-8 border-t border-black/[0.08] pt-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#888888]">
-              07 / Social Media
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-3 lg:col-span-8">
-            {settings.github_url && (
-              <a
-                href={settings.github_url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-xs text-[#111111] transition-colors hover:border-black/30"
-              >
-                <ExternalLink className="h-3.5 w-3.5" /> GitHub
-              </a>
-            )}
-            {settings.linkedin_url && (
-              <a
-                href={settings.linkedin_url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-xs text-[#111111] transition-colors hover:border-black/30"
-              >
-                <ExternalLink className="h-3.5 w-3.5" /> LinkedIn
-              </a>
-            )}
-            {settings.x_url && (
-              <a
-                href={settings.x_url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-xs text-[#111111] transition-colors hover:border-black/30"
-              >
-                <Globe className="h-3.5 w-3.5" /> X / Twitter
-              </a>
-            )}
-            <a
-              href={`mailto:${settings.email}`}
-              className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-xs text-[#111111] transition-colors hover:border-black/30"
-            >
-              <Mail className="h-3.5 w-3.5" /> {settings.email}
-            </a>
-          </div>
-        </section>
-      </FadeIn>
-
-      {/* 9. Personal Journal Preview */}
-      <FadeIn delay={0.4}>
-        <section className="mt-24 space-y-6 border-t border-black/[0.08] pt-12">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#888888]">
-              08 / Journal
-            </span>
-            <Link
-              href="/journal"
-              className="text-xs font-medium text-[#111111] transition-opacity hover:opacity-70"
-            >
-              Read all →
-            </Link>
-          </div>
-
-          {journal.length === 0 ? (
-            <p className="py-4 text-sm text-[#666666]">
-              No published articles yet.
-            </p>
-          ) : (
-            <div className="divide-y divide-black/[0.08]">
-              {journal.map((entry) => (
-                <Link
-                  key={entry.id}
-                  href={`/journal#${entry.slug}`}
-                  className="group flex flex-col justify-between gap-2 py-4 sm:flex-row sm:items-center"
-                >
-                  <div>
-                    <h3 className="text-sm font-medium text-[#111111] group-hover:underline">
-                      {entry.title}
+                    <h3 className="text-lg font-medium text-[#111111] group-hover:text-[#2563EB]">
+                      {project.title}
                     </h3>
-                    <p className="mt-1 line-clamp-1 text-xs text-[#666666]">
-                      {entry.excerpt}
+                    <p className="max-w-2xl text-sm text-[#4B5563]">
+                      {project.summary}
                     </p>
                   </div>
-                  <span className="shrink-0 text-xs font-mono text-[#888888]">
-                    {entry.reading_time_minutes} min read
-                  </span>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-[#6B7280] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2563EB]" />
                 </Link>
               ))}
             </div>
           )}
+        </section>
+      </FadeIn>
+
+      {/* 5. Personal Gallery (Asymmetric Mosaic) */}
+      <FadeIn delay={0.2}>
+        <section id="gallery" className="mt-28 space-y-8 border-t border-black/10 pt-14">
+          <div>
+            <span className="text-xs font-mono uppercase tracking-widest text-[#EA580C]">
+              05 / Personal Gallery
+            </span>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111]">
+              Visual Moments
+            </h2>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-12">
+            <div className="aspect-[16/10] rounded-3xl bg-[#EAE6DF] p-6 flex items-end sm:col-span-7">
+              <span className="text-xs font-mono text-[#4B5563]">Photo Frame 01</span>
+            </div>
+            <div className="aspect-[4/5] rounded-3xl bg-[#E2DDD4] p-6 flex items-end sm:col-span-5">
+              <span className="text-xs font-mono text-[#4B5563]">Photo Frame 02</span>
+            </div>
+          </div>
+        </section>
+      </FadeIn>
+
+      {/* 6. Experiences */}
+      <FadeIn delay={0.25}>
+        <section className="mt-28 grid gap-8 border-t border-black/10 pt-14 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#2563EB]">
+              06 / Experiences
+            </span>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111]">
+              Journey
+            </h2>
+          </div>
+          <div className="space-y-6 lg:col-span-8">
+            <div className="border-l-2 border-black/10 pl-5">
+              <span className="text-xs font-mono text-[#6B7280]">Year — Present</span>
+              <h3 className="mt-1 text-base font-medium text-[#111111]">
+                Experience Placeholder
+              </h3>
+              <p className="mt-1 text-sm text-[#4B5563]">
+                Add your real roles, milestones, and personal journey here.
+              </p>
+            </div>
+          </div>
+        </section>
+      </FadeIn>
+
+      {/* 7. Social Media & Journal Preview */}
+      <FadeIn delay={0.3}>
+        <section className="mt-28 grid gap-12 border-t border-black/10 pt-14 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#2563EB]">
+              07 / Connect
+            </span>
+            <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
+              Social & Contact
+            </h2>
+            <div className="flex flex-wrap gap-2.5">
+              {settings.github_url && (
+                <a
+                  href={settings.github_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-medium text-[#111111] ring-1 ring-black/10 hover:ring-black/30"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" /> GitHub
+                </a>
+              )}
+              {settings.linkedin_url && (
+                <a
+                  href={settings.linkedin_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-medium text-[#111111] ring-1 ring-black/10 hover:ring-black/30"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" /> LinkedIn
+                </a>
+              )}
+              <a
+                href={`mailto:${settings.email}`}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-medium text-white hover:bg-[#2563EB]"
+              >
+                <Mail className="h-3.5 w-3.5" /> Email Me
+              </a>
+            </div>
+          </div>
+
+          <div className="space-y-5 lg:col-span-7">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#2563EB]">
+                08 / Personal Journal
+              </span>
+              <Link
+                href="/journal"
+                className="text-xs font-medium text-[#111111] hover:text-[#2563EB]"
+              >
+                Read all →
+              </Link>
+            </div>
+
+            {journal.length === 0 ? (
+              <p className="text-sm text-[#4B5563]">
+                No published journal entries yet.
+              </p>
+            ) : (
+              <div className="divide-y divide-black/10">
+                {journal.map((entry) => (
+                  <Link
+                    key={entry.id}
+                    href={`/journal#${entry.slug}`}
+                    className="group flex items-center justify-between gap-4 py-3.5"
+                  >
+                    <span className="text-sm font-medium text-[#111111] group-hover:text-[#2563EB]">
+                      {entry.title}
+                    </span>
+                    <span className="shrink-0 text-xs font-mono text-[#6B7280]">
+                      {entry.reading_time_minutes} min
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </section>
       </FadeIn>
     </div>

@@ -37,7 +37,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen bg-[#FAFAFA] font-sans text-[#111111] antialiased selection:bg-[#111111] selection:text-[#FAFAFA]">
+      <body className="min-h-screen bg-[#F8F7F4] font-sans text-[#111111] antialiased selection:bg-[#2563EB] selection:text-white">
         <div className="flex min-h-screen flex-col">
           <Navbar ownerName={settings.owner_name} />
           <main className="flex-1">{children}</main>
