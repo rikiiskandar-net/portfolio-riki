@@ -1,8 +1,16 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import type { SiteSettings } from '@/types/database';
 
 export function Footer({ settings }: { settings: SiteSettings }) {
+  const pathname = usePathname();
   const year = 2026;
+
+  if (pathname === '/' || pathname.startsWith('/admin')) {
+    return null;
+  }
 
   return (
     <footer className="border-t border-white/[0.08] bg-[#0B1120]">
