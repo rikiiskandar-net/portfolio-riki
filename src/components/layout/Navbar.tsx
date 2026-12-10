@@ -13,7 +13,7 @@ const NAV_ITEMS = [
 export function Navbar({ ownerName }: { ownerName: string }) {
   const pathname = usePathname();
 
-  if (pathname.startsWith('/admin')) {
+  if (pathname === '/' || pathname.startsWith('/admin')) {
     return null;
   }
 

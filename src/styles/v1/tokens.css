@@ -1,0 +1,89 @@
+/* ==========================================================
+   DESIGN TOKENS — satu-satunya tempat nilai desain didefinisikan.
+   Agent konversi: petakan variabel ini ke theme framework tujuan.
+   ========================================================== */
+:root {
+  /* Google brand */
+  --g-blue: #4285f4;
+  --g-red: #ea4335;
+  --g-yellow: #fbbc04;
+  --g-green: #34a853;
+
+  /* Type */
+  --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-hero: clamp(2.9rem, 8.2vw, 7.2rem);
+  --fs-h2: clamp(1.9rem, 4vw, 3.1rem);
+  --fs-h3: 1.2rem;
+  --fs-body: 1rem;
+  --fs-small: .84rem;
+
+  /* Space (skala 4px) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
+
+  /* Radius */
+  --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-xl: 32px; --r-pill: 999px;
+
+  /* Layout */
+  --maxw: 1180px;
+  --menubar-h: 34px;
+  --dock-h: 72px;
+
+  /* Motion */
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --t-fast: .18s;
+  --t-med: .45s;
+}
+
+/* ---------- Light (default) ---------- */
+:root, :root[data-theme="light"] {
+  --bg: #f2f4f8;
+  --bg-wall-a: #dbe8ff;
+  --bg-wall-b: #ffe9ea;
+  --surface: rgba(255, 255, 255, .72);
+  --surface-solid: #ffffff;
+  --surface-2: rgba(255, 255, 255, .5);
+  --border: rgba(20, 30, 60, .09);
+  --text: #12151c;
+  --text-2: #4a5160;
+  --text-3: #7b8394;
+  --shadow: 0 1px 2px rgba(20, 30, 60, .06), 0 12px 32px -8px rgba(20, 30, 60, .14);
+  --shadow-lg: 0 2px 4px rgba(20, 30, 60, .06), 0 32px 64px -16px rgba(20, 30, 60, .25);
+  --menubar-bg: rgba(255, 255, 255, .6);
+  --dock-bg: rgba(255, 255, 255, .55);
+  --blob-opacity: .55;
+  color-scheme: light;
+}
+
+/* ---------- Dark ---------- */
+:root[data-theme="dark"] {
+  --bg: #0b0d12;
+  --bg-wall-a: #101a33;
+  --bg-wall-b: #26121a;
+  --surface: rgba(30, 34, 44, .66);
+  --surface-solid: #1a1e27;
+  --surface-2: rgba(40, 45, 58, .5);
+  --border: rgba(255, 255, 255, .09);
+  --text: #f1f3f8;
+  --text-2: #b4bbca;
+  --text-3: #7f879a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px -8px rgba(0, 0, 0, .55);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, .4), 0 32px 64px -16px rgba(0, 0, 0, .75);
+  --menubar-bg: rgba(20, 23, 31, .6);
+  --dock-bg: rgba(30, 34, 44, .55);
+  --blob-opacity: .38;
+  color-scheme: dark;
+}
+
+/* Otomatis ikut perangkat bila user belum memilih manual */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0b0d12; --bg-wall-a: #101a33; --bg-wall-b: #26121a;
+    --surface: rgba(30, 34, 44, .66); --surface-solid: #1a1e27; --surface-2: rgba(40, 45, 58, .5);
+    --border: rgba(255, 255, 255, .09); --text: #f1f3f8; --text-2: #b4bbca; --text-3: #7f879a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px -8px rgba(0, 0, 0, .55);
+    --shadow-lg: 0 2px 4px rgba(0, 0, 0, .4), 0 32px 64px -16px rgba(0, 0, 0, .75);
+    --menubar-bg: rgba(20, 23, 31, .6); --dock-bg: rgba(30, 34, 44, .55); --blob-opacity: .38;
+    color-scheme: dark;
+  }
+}

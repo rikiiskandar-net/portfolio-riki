@@ -1,0 +1,49 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  padding-top: var(--menubar-h);
+  padding-bottom: calc(var(--dock-h) + 40px);
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { letter-spacing: -.03em; line-height: 1.05; }
+:focus-visible { outline: 3px solid var(--g-blue); outline-offset: 3px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { width: min(100% - 2 * var(--s5), var(--maxw)); margin-inline: auto; }
+.section { padding-block: var(--s8); scroll-margin-top: 56px; }
+.section-head { margin-bottom: var(--s6); }
+.section-head h2 { font-size: var(--fs-h2); font-weight: 800; }
+.section-head p { margin-top: var(--s3); color: var(--text-2); max-width: 36rem; }
+
+/* Wallpaper: blob warna Google yang bergerak pelan */
+.wallpaper { position: fixed; inset: 0; z-index: -1; overflow: hidden;
+  background: radial-gradient(1200px 700px at 15% 0%, var(--bg-wall-a), transparent 60%),
+              radial-gradient(1000px 700px at 100% 100%, var(--bg-wall-b), transparent 60%), var(--bg); }
+.blob { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(90px);
+  opacity: var(--blob-opacity); animation: drift 26s ease-in-out infinite alternate; }
+.blob.b1 { background: var(--g-blue); top: -16vmax; left: -10vmax; }
+.blob.b2 { background: var(--g-red); top: 10vmax; right: -18vmax; animation-delay: -8s; width: 34vmax; height: 34vmax; }
+.blob.b3 { background: var(--g-yellow); bottom: -18vmax; left: 25vw; animation-delay: -14s; width: 30vmax; height: 30vmax; }
+.blob.b4 { background: var(--g-green); bottom: -8vmax; right: 8vw; animation-delay: -4s; width: 26vmax; height: 26vmax; }
+@keyframes drift { to { transform: translate3d(6vmax, 5vmax, 0) scale(1.12); } }
+
+/* Reveal saat scroll — hanya dipakai di section, bukan tiap kartu */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+  .reveal { opacity: 1; transform: none; }
+}
