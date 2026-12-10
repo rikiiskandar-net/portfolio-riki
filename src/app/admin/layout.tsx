@@ -15,9 +15,12 @@ export const instant = false;
 
 const ADMIN_LINKS = [
   { href: '/admin', label: 'Overview', icon: LayoutDashboard },
+  { href: '/admin/hero', label: 'Hero & Profile', icon: Settings },
+  { href: '/admin/gallery', label: 'Gallery', icon: ImageIcon },
+  { href: '/admin/skills', label: 'Skills & Journey', icon: FolderKanban },
   { href: '/admin/projects', label: 'Projects', icon: FolderKanban },
+  { href: '/admin/socials', label: 'Social Media', icon: Mail },
   { href: '/admin/journal', label: 'Journal', icon: FileText },
-  { href: '/admin/media', label: 'Media', icon: ImageIcon },
   { href: '/admin/messages', label: 'Messages', icon: Mail },
   { href: '/admin/settings', label: 'Settings & SEO', icon: Settings },
 ];

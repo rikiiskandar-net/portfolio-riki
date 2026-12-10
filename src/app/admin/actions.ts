@@ -169,3 +169,107 @@ export async function updateSettingsAction(formData: FormData) {
   revalidatePath('/contact');
   revalidatePath('/admin/settings');
 }
+
+export async function updateHeroAction(formData: FormData) {
+  const supabase = await requireAuth();
+  const id = String(formData.get('id') ?? '');
+  const owner_name = String(formData.get('owner_name') ?? '').trim();
+  const headline = String(formData.get('headline') ?? '').trim();
+  const status_text = String(formData.get('status_text') ?? 'Available for work').trim();
+  const location = String(formData.get('location') ?? '').trim();
+  const hero_image_url = String(formData.get('hero_image_url') ?? '').trim();
+
+  await supabase
+    .from('pengaturan_situs')
+    .update({
+      owner_name,
+      headline,
+      status_text,
+      location: location || null,
+      hero_image_url: hero_image_url || null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', id);
+
+  revalidatePath('/');
+  revalidatePath('/admin/hero');
+}
+
+export async function createGalleryAction(formData: FormData) {
+  const supabase = await requireAuth();
+  const caption = String(formData.get('caption') ?? '').trim();
+  const image_url = String(formData.get('image_url') ?? '').trim();
+  if (!caption) return;
+
+  await supabase.from('galeri').insert({ caption, image_url });
+  revalidatePath('/');
+  revalidatePath('/admin/gallery');
+}
+
+export async function deleteGalleryAction(id: string) {
+  const supabase = await requireAuth();
+  await supabase.from('galeri').delete().eq('id', id);
+  revalidatePath('/');
+  revalidatePath('/admin/gallery');
+}
+
+export async function createSkillAction(formData: FormData) {
+  const supabase = await requireAuth();
+  const name = String(formData.get('name') ?? '').trim();
+  const level = Number(formData.get('level') ?? 80);
+  const color = String(formData.get('color') ?? '#4285f4').trim();
+  if (!name) return;
+
+  await supabase.from('keahlian').insert({ name, level, color });
+  revalidatePath('/');
+  revalidatePath('/admin/skills');
+}
+
+export async function deleteSkillAction(id: string) {
+  const supabase = await requireAuth();
+  await supabase.from('keahlian').delete().eq('id', id);
+  revalidatePath('/');
+  revalidatePath('/admin/skills');
+}
+
+export async function createExperienceAction(formData: FormData) {
+  const supabase = await requireAuth();
+  const role = String(formData.get('role') ?? '').trim();
+  const place = String(formData.get('place') ?? '').trim();
+  const period = String(formData.get('period') ?? '').trim();
+  const description = String(formData.get('description') ?? '').trim();
+  if (!role || !place) return;
+
+  await supabase.from('pengalaman').insert({ role, place, period, description });
+  revalidatePath('/');
+  revalidatePath('/admin/skills');
+}
+
+export async function deleteExperienceAction(id: string) {
+  const supabase = await requireAuth();
+  await supabase.from('pengalaman').delete().eq('id', id);
+  revalidatePath('/');
+  revalidatePath('/admin/skills');
+}
+
+export async function createSocialAction(formData: FormData) {
+  const supabase = await requireAuth();
+  const platform = String(formData.get('platform') ?? '').trim();
+  const name = String(formData.get('name') ?? '').trim();
+  const username = String(formData.get('username') ?? '').trim();
+  const followers = String(formData.get('followers') ?? '0').trim();
+  const url = String(formData.get('url') ?? '#').trim();
+  const color = String(formData.get('color') ?? '#4285f4').trim();
+  if (!name || !username) return;
+
+  await supabase.from('sosial_media').insert({ platform, name, username, followers, url, color });
+  revalidatePath('/');
+  revalidatePath('/admin/socials');
+}
+
+export async function deleteSocialAction(id: string) {
+  const supabase = await requireAuth();
+  await supabase.from('sosial_media').delete().eq('id', id);
+  revalidatePath('/');
+  revalidatePath('/admin/socials');
+}
