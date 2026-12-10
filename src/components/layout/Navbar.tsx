@@ -18,12 +18,13 @@ export function Navbar({ ownerName }: { ownerName: string }) {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/[0.06] bg-[#F5F5F7]/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#0B1120]/85 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <Link
           href="/"
-          className="text-sm font-medium tracking-tight text-[#111111] transition-opacity hover:opacity-70"
+          className="flex items-center gap-2 text-sm font-semibold tracking-tight text-white transition-opacity hover:opacity-80"
         >
+          <span className="h-2.5 w-2.5 rounded-full bg-[#22D3EE]" />
           {ownerName}
         </Link>
 
@@ -40,8 +41,8 @@ export function Navbar({ ownerName }: { ownerName: string }) {
                 href={item.href}
                 className={`text-xs tracking-wide transition-colors ${
                   isActive
-                    ? 'font-medium text-[#111111]'
-                    : 'text-[#666666] hover:text-[#111111]'
+                    ? 'font-semibold text-[#22D3EE]'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 {item.label}
