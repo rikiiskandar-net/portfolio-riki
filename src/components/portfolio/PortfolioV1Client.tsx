@@ -299,10 +299,10 @@ export function PortfolioV1Client({ settings, projects }: PortfolioV1ClientProps
               ))}
             </div>
             <button className="m-arrow m-prev" type="button" onClick={() => scrollMarquee(-1)} aria-label="Geser ke kiri">
-              ‹
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
             <button className="m-arrow m-next" type="button" onClick={() => scrollMarquee(1)} aria-label="Geser ke kanan">
-              ›
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6"/></svg>
             </button>
           </div>
         </section>
@@ -461,13 +461,25 @@ export function PortfolioV1Client({ settings, projects }: PortfolioV1ClientProps
 
       {/* DOCK */}
       <nav className="dock" aria-label="Dock navigasi">
-        <a className="dock-item" href="#hero" data-label="Beranda" aria-label="Beranda">⌂</a>
-        <a className="dock-item" href="#galeri" data-label="Galeri" aria-label="Galeri">▣</a>
-        <a className="dock-item" href="#skill" data-label="Skill" aria-label="Skill">★</a>
-        <a className="dock-item" href="#project" data-label="Project" aria-label="Project">⊞</a>
-        <a className="dock-item" href="#social" data-label="Social" aria-label="Social">◉</a>
+        <a className="dock-item" href="#hero" data-label="Beranda" aria-label="Beranda">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>
+        </a>
+        <a className="dock-item" href="#galeri" data-label="Galeri" aria-label="Galeri">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="10" r="1.8" /><path d="M21 16l-5-5-8 9" /></svg>
+        </a>
+        <a className="dock-item" href="#skill" data-label="Skill" aria-label="Skill">
+          <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" /></svg>
+        </a>
+        <a className="dock-item" href="#project" data-label="Project" aria-label="Project">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" /><rect x="13" y="3" width="8" height="8" rx="2" /><rect x="3" y="13" width="8" height="8" rx="2" /><rect x="13" y="13" width="8" height="8" rx="2" /></svg>
+        </a>
+        <a className="dock-item" href="#social" data-label="Social" aria-label="Social">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.3c1.9.8 3 2.7 3 5.7" /></svg>
+        </a>
         <span className="dock-sep" aria-hidden="true" />
-        <a className="dock-item" href="#kontak" data-label="Kontak" aria-label="Kontak">✉</a>
+        <a className="dock-item" href="#kontak" data-label="Kontak" aria-label="Kontak">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M3.5 7l8.5 6 8.5-6" /></svg>
+        </a>
       </nav>
 
       {/* MODAL */}
